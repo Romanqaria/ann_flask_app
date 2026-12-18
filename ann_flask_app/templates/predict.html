@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Predict - ANN Predictor{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Enter feature values</h2>
+  {% if errors %}
+  <div class="error"><strong>Please fix the following:</strong>
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+  {% endif %}
+  <form method="post" action="{{ url_for('predict') }}">
+    {% for f in features %}
+    <label for="{{ f }}">{{ f }}
+      <small>(training range {{ '%.2f'|format(stats[f].min) }} to {{ '%.2f'|format(stats[f].max) }})</small></label>
+    <input type="text" id="{{ f }}" name="{{ f }}" value="{{ form.get(f, '') }}"
+           placeholder="e.g. {{ '%.2f'|format(stats[f].mean) }}" inputmode="decimal">
+    {% endfor %}
+    <button type="submit" class="btn">Predict</button>
+  </form>
+</section>
+{% endblock %}

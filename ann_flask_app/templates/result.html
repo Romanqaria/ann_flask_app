@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Result - ANN Predictor{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Prediction result</h2>
+  <div class="result {{ 'forged' if label == 1 else 'genuine' }}">{{ prediction }}</div>
+  <p>{{ class1 }}: <strong>{{ prob_class1 }}%</strong> &nbsp;|&nbsp; {{ class0 }}: <strong>{{ prob_class0 }}%</strong></p>
+  <h3>Submitted input</h3>
+  <table>
+    <tr><th>Feature</th><th>Value</th></tr>
+    {% for name, value in inputs %}<tr><td>{{ name }}</td><td>{{ value }}</td></tr>{% endfor %}
+  </table>
+  <p><a class="btn" href="{{ url_for('predict') }}">Try another input</a></p>
+</section>
+{% endblock %}

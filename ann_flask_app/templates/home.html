@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Home - ANN Predictor{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>About this project</h2>
+  <p>This web app uses an <strong>Artificial Neural Network (ANN)</strong> trained on the
+     <em>{{ dataset }}</em> to predict whether a banknote is <strong>genuine</strong> or <strong>forged</strong>.</p>
+  <p>Enter the {{ features|length }} measurements below the model was trained on:</p>
+  <ul>{% for f in features %}<li>{{ f }}</li>{% endfor %}</ul>
+  <p><a class="btn" href="{{ url_for('predict') }}">Make a prediction</a></p>
+</section>
+{% endblock %}
